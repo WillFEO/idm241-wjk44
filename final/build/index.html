@@ -1,0 +1,1517 @@
+<!doctype html>
+<!--
+  AI Use Disclosure
+  The pin markup and the Save interaction come from my Beta Build.
+  Claude (Anthropic's AI assistant) wrote the new parts from my direction: the Visit site button, pin titles, and the board selector, Share, and "..." modals.
+  Revision after my professor's review: Claude made all three cards the same size, put a Visit site link on every card that opens the pin's website in a new tab, gave Visit site the same press as the other buttons, and made clicking the card open the pin on Pinterest. I chose the three new pins and their links.
+  Final Build: The Link, Locating the Object, and the breakdown (Triggers, Rules, Feedback, Loops and Modes) are all copied from my Final Description, which I wrote and reviewed with Claude. I also slowed every transition to a 400ms baseline in both the code and the text, as my professor asked. At my request, Claude then made minor tweaks, including making the card hover and button hovers 300ms, giving the pins more room above and below, and expanding Locating the Object to cover every control.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IDM241 Final Build</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="css/pin.css" />
+    <script src="js/pin.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Microinteractions Final Build: The Pinterest "Pin" Card</h1>
+        <div class="pins">
+          <div
+            class="pin"
+            data-pin-url="https://www.pinterest.com/pin/4591842130722728512/"
+          >
+            <div class="pin-card">
+              <img
+                class="pin-image"
+                src="images/pin-1.jpg"
+                alt='A Pinterest pin of a stack of dot-grid papers clipped together on a lime green folder, with the title "The design files." and "Coming soon, Date: SEP 2025".'
+              />
+              <div class="pin-overlay">
+                <button
+                  class="pin-board"
+                  type="button"
+                  data-modal="board"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="pin-board-label">Profile</span
+                  ><svg
+                    class="pin-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 9l8 8 8-8" />
+                  </svg>
+                </button>
+                <button class="pin-save" type="button" aria-pressed="false">
+                  <span class="pin-save-label">Save</span>
+                </button>
+                <a
+                  class="pin-visit"
+                  href="https://neldabay.com/product/fashionstation-2503x2518/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M8 7h9v9" /></svg
+                  >Visit site
+                </a>
+                <button
+                  class="pin-share"
+                  type="button"
+                  data-modal="share"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Share"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 14V4M8 8l4-4 4 4M4 14v5h16v-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="pin-footer">
+              <p class="pin-title">fashionstation 2503x2518</p>
+              <button
+                class="pin-more"
+                type="button"
+                data-modal="more"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-label="More options"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="pin"
+            data-pin-url="https://www.pinterest.com/pin/1121607482220752033/"
+          >
+            <div class="pin-card">
+              <img
+                class="pin-image"
+                src="images/pin-2.jpg"
+                alt='A Pinterest pin of a January 2026 calendar page in navy blue on cream, with large "JAN" lettering and orange highlights.'
+              />
+              <div class="pin-overlay">
+                <button
+                  class="pin-board"
+                  type="button"
+                  data-modal="board"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="pin-board-label">Profile</span
+                  ><svg
+                    class="pin-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 9l8 8 8-8" />
+                  </svg>
+                </button>
+                <button class="pin-save" type="button" aria-pressed="false">
+                  <span class="pin-save-label">Save</span>
+                </button>
+                <a
+                  class="pin-visit"
+                  href="https://www.behance.net/gallery/244598295/5-Weekly-Planners-for-Consistent-Progress/?2026-calendar-r"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M8 7h9v9" /></svg
+                  >Visit site
+                </a>
+                <button
+                  class="pin-share"
+                  type="button"
+                  data-modal="share"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Share"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 14V4M8 8l4-4 4 4M4 14v5h16v-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="pin-footer">
+              <p class="pin-title">2026 Calendar Retro Design 744</p>
+              <button
+                class="pin-more"
+                type="button"
+                data-modal="more"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-label="More options"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="pin"
+            data-pin-url="https://www.pinterest.com/pin/318629742409759963/"
+          >
+            <div class="pin-card">
+              <img
+                class="pin-image"
+                src="images/pin-3.jpg"
+                alt='A Pinterest pin of a color palette card titled "Burnt Peach" and "Deep Steel Blue", with their hex codes and the words Trust, Balance, Creativity, and Optimism.'
+              />
+              <div class="pin-overlay">
+                <button
+                  class="pin-board"
+                  type="button"
+                  data-modal="board"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span class="pin-board-label">Profile</span
+                  ><svg
+                    class="pin-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 9l8 8 8-8" />
+                  </svg>
+                </button>
+                <button class="pin-save" type="button" aria-pressed="false">
+                  <span class="pin-save-label">Save</span>
+                </button>
+                <a
+                  class="pin-visit"
+                  href="https://www.pinterest.com/EnorDesigns/color-palettes-for-presentations-branding/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M8 7h9v9" /></svg
+                  >Visit site
+                </a>
+                <button
+                  class="pin-share"
+                  type="button"
+                  data-modal="share"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Share"
+                >
+                  <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 14V4M8 8l4-4 4 4M4 14v5h16v-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="pin-footer">
+              <p class="pin-title">
+                Modern Color Combination for Presentations and Branding
+              </p>
+              <button
+                class="pin-more"
+                type="button"
+                data-modal="more"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-label="More options"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p>
+          <b>Link:</b>
+          <a
+            href="https://www.pinterest.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >https://www.pinterest.com/</a
+          >
+        </p>
+        <p>
+          This link will open in a new tab. You will need a free account to view
+          the content and microinteractions.
+        </p>
+        <p>
+          <b>Locating the Object:</b> Once you are logged in, move your mouse
+          onto any pin. Click the pin card to open the pin, "Save" to save it,
+          or "Visit site" to open its website. Click the board selector (the
+          "Profile" button) to open its board list menu, or the Share or "..."
+          button to open its menu. In the current version, these menus appear
+          and disappear instantly, with no transitions.
+        </p>
+      </header>
+      <hr />
+      <article class="breakdown">
+        <h2>The Microinteraction Breakdown</h2>
+        <section>
+          <h3>Triggers</h3>
+          <div class="groups groups--cols">
+            <div class="col">
+              <div class="group">
+                <p class="label">Pin Card</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Click</li>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Unsaved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Toggle ON Click</li>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Saved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Toggle OFF Click</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">Board Selector (the "Profile" button)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Toggle ON Click</li>
+                  <li>Toggle OFF Click</li>
+                  <li>Click Outside</li>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Board List Menu</p>
+                <ul>
+                  <li>Scroll</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"Visit site" Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Click</li>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Share Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Toggle ON Click</li>
+                  <li>Toggle OFF Click</li>
+                  <li>Click Outside</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"..." (More Options) Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <li>Hover OFF</li>
+                  <li>Toggle ON Click</li>
+                  <li>Toggle OFF Click</li>
+                  <li>Click Outside</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h3>Rules</h3>
+          <div class="groups groups--cols">
+            <div class="col">
+              <div class="group">
+                <p class="label">Pin Card</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Cursor instantly swaps from the arrow to the pointing hand
+                    </li>
+                    <li>
+                      Black gradient overlay fades in over 300ms (40% opacity at
+                      the top to 5% at the bottom)
+                    </li>
+                    <li>
+                      Board selector, "Save", "Visit site", and Share buttons
+                      fade in with the overlay over 300ms
+                    </li>
+                    <li>
+                      "Save" shows as dark grey "Saved" if the pin is already
+                      saved
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Cursor instantly swaps from the pointing hand back to the
+                      arrow
+                    </li>
+                    <li>
+                      Gradient overlay and its buttons fade out over 300ms
+                    </li>
+                    <li>
+                      Overlay and its buttons stay visible while the board list
+                      or Share menu is open
+                    </li>
+                  </ul>
+                  <li>Click</li>
+                  <ul>
+                    <li>
+                      The pin's Pinterest page opens in a new tab (clicks on the
+                      card's buttons don't count)
+                    </li>
+                    <li>If a menu is open, the click only closes that menu</li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Unsaved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from red to dark red over 300ms</li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>Button fades from dark red back to red over 300ms</li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Text springs into "Saved!" over 800ms: pops to 115% size
+                      in 160ms, then settles with a slight wobble
+                    </li>
+                    <li>
+                      Six short white lines burst out from the button and fade
+                      over 950ms
+                    </li>
+                    <li>
+                      Button fades from dark red to near-black (the Saved hover
+                      color, since the cursor is still on it) and widens to fit
+                      "Saved!" over 400ms
+                    </li>
+                    <li>
+                      After 1 second, "Saved!" fades into "Saved" and the button
+                      narrows to fit over 400ms
+                    </li>
+                    <li>
+                      Backend: the pin would be added to the board named in the
+                      board selector
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Saved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Button darkens from dark grey to near-black over 300ms
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from near-black back to dark grey over 300ms
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Text fades from "Saved" back to "Save" and the button
+                      narrows to fit over 400ms
+                    </li>
+                    <li>
+                      Button fades from near-black to dark red (the Unsaved
+                      hover color, since the cursor is still on it) over 400ms
+                    </li>
+                    <li>
+                      Backend: the pin would be removed from the board named in
+                      the board selector
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">Board Selector (the "Profile" button)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Black background darkens from 30% to 50% opacity over
+                      300ms
+                    </li>
+                    <li>
+                      While the board list menu is open, the background stays
+                      black at 75% opacity instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Black background fades from 50% back to 30% opacity over
+                      300ms
+                    </li>
+                    <li>
+                      While the board list menu is open, the background stays
+                      black at 75% opacity instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Black background darkens from 50% to 75% opacity and the
+                      chevron flips to point up, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      Board list menu opens 8px below the button, centered on it
+                      (8px above if there's no room below)
+                    </li>
+                    <li>
+                      Board list menu fades in over 400ms and springs from 85%
+                      to 100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the board list menu's content fades in
+                      and drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons stay visible while the board
+                      list menu is open, even if the cursor leaves the pin card
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Black background fades from 75% to 50% opacity (the hover
+                      shade, since the cursor is still on it) and the chevron
+                      flips back down, over 400ms
+                    </li>
+                    <li>
+                      Board list menu fades out and shrinks to 85% size over
+                      400ms (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the board list menu and its
+                      button closes the menu
+                    </li>
+                    <li>
+                      Board list menu fades out and shrinks to 85% size over
+                      400ms (no spring)
+                    </li>
+                    <li>
+                      Black background fades from 75% to 30% opacity and the
+                      chevron flips back down, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons fade out over 400ms if the
+                      cursor is off the pin card
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Board List Menu</p>
+                <ul>
+                  <li>Scroll</li>
+                  <ul>
+                    <li>
+                      Boards and suggestions in the board list menu scroll
+                      inside a 280px-tall area, using the browser's normal
+                      scrolling
+                    </li>
+                    <li>
+                      The menu's "Save" title, search field, and "Create board"
+                      button stay in place
+                    </li>
+                    <li>
+                      Scrollbar on the right of the list moves to show the
+                      scroll position
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"Visit site" Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from white to light grey over 300ms</li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from light grey back to white over 300ms
+                    </li>
+                  </ul>
+                  <li>Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>The pin's source website opens in a new tab</li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Share Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from white to light grey over 300ms</li>
+                    <li>
+                      While the Share menu is open, the button stays near-black
+                      with a white icon instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from light grey back to white over 300ms
+                    </li>
+                    <li>
+                      While the Share menu is open, the button stays near-black
+                      with a white icon instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Button fades from light grey to near-black and its icon
+                      from black to white, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      Share menu opens 8px below the button, centered on it (8px
+                      above if there's no room below)
+                    </li>
+                    <li>
+                      Share menu fades in over 400ms and springs from 85% to
+                      100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the Share menu's content fades in and
+                      drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons stay visible while the Share
+                      menu is open, even if the cursor leaves the pin card
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Button fades from near-black to light grey (the hover
+                      shade, since the cursor is still on it) and its icon back
+                      to black, over 400ms
+                    </li>
+                    <li>
+                      Share menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the Share menu and its button
+                      closes the menu
+                    </li>
+                    <li>
+                      Share menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                    <li>
+                      Button fades from near-black to white and its icon back to
+                      black, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons fade out over 400ms if the
+                      cursor is off the pin card
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"..." (More Options) Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Light grey rounded rectangle fades in behind the dots over
+                      300ms
+                    </li>
+                    <li>
+                      While the "..." menu is open, the button stays a
+                      near-black rounded rectangle with white dots instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Light grey rounded rectangle fades away from behind the
+                      dots over 300ms
+                    </li>
+                    <li>
+                      While the "..." menu is open, the button stays a
+                      near-black rounded rectangle with white dots instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Rounded rectangle darkens from light grey to near-black
+                      and the dots fade from black to white, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      "..." menu opens 8px below the button, centered on it (8px
+                      above if there's no room below)
+                    </li>
+                    <li>
+                      "..." menu fades in over 400ms and springs from 85% to
+                      100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the "..." menu's content fades in and
+                      drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay is not kept visible while the "..." menu is
+                      open
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Rounded rectangle fades from near-black to light grey (the
+                      hover shade, since the cursor is still on it) and the dots
+                      back to black, over 400ms
+                    </li>
+                    <li>
+                      "..." menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the "..." menu and its button
+                      closes the menu
+                    </li>
+                    <li>
+                      "..." menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                    <li>
+                      Rounded rectangle fades away and the dots fade from white
+                      back to black, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay is not affected, since the "..." menu
+                      doesn't keep it visible
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p>
+            The backend updates are hypothetical, since this redesign is a
+            concept and is not connected to Pinterest.
+          </p>
+        </section>
+        <section>
+          <h3>Feedback</h3>
+          <div class="groups groups--cols">
+            <div class="col">
+              <div class="group">
+                <p class="label">Pin Card</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Cursor instantly swaps from the arrow to the pointing hand
+                    </li>
+                    <li>
+                      Black gradient overlay fades in over 300ms (40% opacity at
+                      the top to 5% at the bottom)
+                    </li>
+                    <li>
+                      Board selector, "Save", "Visit site", and Share buttons
+                      fade in with the overlay over 300ms
+                    </li>
+                    <li>
+                      "Save" shows as dark grey "Saved" if the pin is already
+                      saved
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Cursor instantly swaps from the pointing hand back to the
+                      arrow
+                    </li>
+                    <li>
+                      Gradient overlay and its buttons fade out over 300ms
+                    </li>
+                    <li>
+                      Overlay and its buttons stay visible while the board list
+                      or Share menu is open
+                    </li>
+                  </ul>
+                  <li>Click</li>
+                  <ul>
+                    <li>
+                      The pin's Pinterest page opens in a new tab (clicks on the
+                      card's buttons don't count)
+                    </li>
+                    <li>If a menu is open, the click only closes that menu</li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Unsaved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from red to dark red over 300ms</li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>Button fades from dark red back to red over 300ms</li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Text springs into "Saved!" over 800ms: pops to 115% size
+                      in 160ms, then settles with a slight wobble
+                    </li>
+                    <li>
+                      Six short white lines burst out from the button and fade
+                      over 950ms
+                    </li>
+                    <li>
+                      Button fades from dark red to near-black (the Saved hover
+                      color, since the cursor is still on it) and widens to fit
+                      "Saved!" over 400ms
+                    </li>
+                    <li>
+                      After 1 second, "Saved!" fades into "Saved" and the button
+                      narrows to fit over 400ms
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">"Save" Button (Saved)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Button darkens from dark grey to near-black over 300ms
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from near-black back to dark grey over 300ms
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Text fades from "Saved" back to "Save" and the button
+                      narrows to fit over 400ms
+                    </li>
+                    <li>
+                      Button fades from near-black to dark red (the Unsaved
+                      hover color, since the cursor is still on it) over 400ms
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">Board Selector (the "Profile" button)</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Black background darkens from 30% to 50% opacity over
+                      300ms
+                    </li>
+                    <li>
+                      While the board list menu is open, the background stays
+                      black at 75% opacity instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Black background fades from 50% back to 30% opacity over
+                      300ms
+                    </li>
+                    <li>
+                      While the board list menu is open, the background stays
+                      black at 75% opacity instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Black background darkens from 50% to 75% opacity and the
+                      chevron flips to point up, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      Board list menu opens 8px below the button, centered on it
+                      (8px above if there's no room below)
+                    </li>
+                    <li>
+                      Board list menu fades in over 400ms and springs from 85%
+                      to 100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the board list menu's content fades in
+                      and drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons stay visible while the board
+                      list menu is open, even if the cursor leaves the pin card
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Black background fades from 75% to 50% opacity (the hover
+                      shade, since the cursor is still on it) and the chevron
+                      flips back down, over 400ms
+                    </li>
+                    <li>
+                      Board list menu fades out and shrinks to 85% size over
+                      400ms (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the board list menu and its
+                      button closes the menu
+                    </li>
+                    <li>
+                      Board list menu fades out and shrinks to 85% size over
+                      400ms (no spring)
+                    </li>
+                    <li>
+                      Black background fades from 75% to 30% opacity and the
+                      chevron flips back down, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons fade out over 400ms if the
+                      cursor is off the pin card
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Board List Menu</p>
+                <ul>
+                  <li>Scroll</li>
+                  <ul>
+                    <li>
+                      Boards and suggestions in the board list menu scroll
+                      inside a 280px-tall area, using the browser's normal
+                      scrolling
+                    </li>
+                    <li>
+                      The menu's "Save" title, search field, and "Create board"
+                      button stay in place
+                    </li>
+                    <li>
+                      Scrollbar on the right of the list moves to show the
+                      scroll position
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"Visit site" Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from white to light grey over 300ms</li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from light grey back to white over 300ms
+                    </li>
+                  </ul>
+                  <li>Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>The pin's source website opens in a new tab</li>
+                  </ul>
+                </ul>
+              </div>
+              <div class="group">
+                <p class="label">Share Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>Button darkens from white to light grey over 300ms</li>
+                    <li>
+                      While the Share menu is open, the button stays near-black
+                      with a white icon instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Button fades from light grey back to white over 300ms
+                    </li>
+                    <li>
+                      While the Share menu is open, the button stays near-black
+                      with a white icon instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Button fades from light grey to near-black and its icon
+                      from black to white, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      Share menu opens 8px below the button, centered on it (8px
+                      above if there's no room below)
+                    </li>
+                    <li>
+                      Share menu fades in over 400ms and springs from 85% to
+                      100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the Share menu's content fades in and
+                      drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons stay visible while the Share
+                      menu is open, even if the cursor leaves the pin card
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Button fades from near-black to light grey (the hover
+                      shade, since the cursor is still on it) and its icon back
+                      to black, over 400ms
+                    </li>
+                    <li>
+                      Share menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the Share menu and its button
+                      closes the menu
+                    </li>
+                    <li>
+                      Share menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                    <li>
+                      Button fades from near-black to white and its icon back to
+                      black, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay and its buttons fade out over 400ms if the
+                      cursor is off the pin card
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">"..." (More Options) Button</p>
+                <ul>
+                  <li>Hover ON</li>
+                  <ul>
+                    <li>
+                      Light grey rounded rectangle fades in behind the dots over
+                      300ms
+                    </li>
+                    <li>
+                      While the "..." menu is open, the button stays a
+                      near-black rounded rectangle with white dots instead
+                    </li>
+                  </ul>
+                  <li>Hover OFF</li>
+                  <ul>
+                    <li>
+                      Light grey rounded rectangle fades away from behind the
+                      dots over 300ms
+                    </li>
+                    <li>
+                      While the "..." menu is open, the button stays a
+                      near-black rounded rectangle with white dots instead
+                    </li>
+                  </ul>
+                  <li>Toggle ON Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Rounded rectangle darkens from light grey to near-black
+                      and the dots fade from black to white, over 400ms
+                    </li>
+                    <li>
+                      Any other open menu closes first (fades out and shrinks to
+                      85% over 400ms)
+                    </li>
+                    <li>
+                      "..." menu opens 8px below the button, centered on it (8px
+                      above if there's no room below)
+                    </li>
+                    <li>
+                      "..." menu fades in over 400ms and springs from 85% to
+                      100% size over 400ms, growing out of the button
+                    </li>
+                    <li>
+                      Starting 100ms in, the "..." menu's content fades in and
+                      drops 6px into place over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay is not kept visible while the "..." menu is
+                      open
+                    </li>
+                  </ul>
+                  <li>Toggle OFF Click</li>
+                  <ul>
+                    <li>
+                      Button shrinks to 95% over 100ms while pressed, then
+                      springs back to 100% over 400ms on release
+                    </li>
+                    <li>
+                      Rounded rectangle fades from near-black to light grey (the
+                      hover shade, since the cursor is still on it) and the dots
+                      back to black, over 400ms
+                    </li>
+                    <li>
+                      "..." menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                  </ul>
+                  <li>Click Outside</li>
+                  <ul>
+                    <li>
+                      Clicking anywhere outside the "..." menu and its button
+                      closes the menu
+                    </li>
+                    <li>
+                      "..." menu fades out and shrinks to 85% size over 400ms
+                      (no spring)
+                    </li>
+                    <li>
+                      Rounded rectangle fades away and the dots fade from white
+                      back to black, over 400ms
+                    </li>
+                    <li>
+                      Pin's overlay is not affected, since the "..." menu
+                      doesn't keep it visible
+                    </li>
+                  </ul>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p>
+            The feedback for this microinteraction is only visual; there is no
+            auditory or haptic feedback.
+          </p>
+        </section>
+        <section>
+          <h3>Loops and Modes</h3>
+          <div class="groups groups--cols groups--text">
+            <div class="col">
+              <div class="group">
+                <p class="label">Loops</p>
+                <ul>
+                  <li>None</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="group">
+                <p class="label">Modes</p>
+                <ul>
+                  <li>
+                    None (while a menu is open, its effects are covered under
+                    each button's triggers in Rules and Feedback)
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <!-- The three modals. There is one of each, shared by every pin;
+         js/pin.js moves the open one next to the control that opened it. -->
+    <div
+      class="pin-modal"
+      id="modal-board"
+      role="dialog"
+      aria-label="Save to board"
+    >
+      <div class="pin-modal-content">
+        <p class="modal-title">Save</p>
+        <div class="modal-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4 4" /></svg
+          ><span class="modal-search-text">Search</span>
+        </div>
+        <div class="modal-scroll">
+          <p class="modal-label">Save to board</p>
+          <ul class="modal-list">
+            <li>
+              <button class="modal-row" type="button">
+                <img class="modal-thumb" src="images/board-1.jpg" alt="" /><span
+                  >Board 1</span
+                >
+              </button>
+            </li>
+            <li>
+              <button class="modal-row" type="button">
+                <img class="modal-thumb" src="images/board-2.jpg" alt="" /><span
+                  >Board 2</span
+                >
+              </button>
+            </li>
+            <li>
+              <button class="modal-row" type="button">
+                <span class="modal-thumb modal-tile"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7M12 8v4l3 2"
+                    /></svg></span
+                ><span>Profile</span>
+              </button>
+            </li>
+          </ul>
+          <p class="modal-label">Suggestions</p>
+          <ul class="modal-list">
+            <li>
+              <button class="modal-row" type="button">
+                <span class="modal-thumb modal-tile"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" /></svg></span
+                ><span>Your brand</span>
+              </button>
+            </li>
+            <li>
+              <button class="modal-row" type="button">
+                <span class="modal-thumb modal-tile"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" /></svg></span
+                ><span>Design inspiration</span>
+              </button>
+            </li>
+            <li>
+              <button class="modal-row" type="button">
+                <span class="modal-thumb modal-tile"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" /></svg></span
+                ><span>Typography</span>
+              </button>
+            </li>
+            <li>
+              <button class="modal-row" type="button">
+                <span class="modal-thumb modal-tile"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" /></svg></span
+                ><span>Gift ideas</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="modal-row modal-footer" type="button">
+          <span class="modal-thumb modal-tile"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" /></svg></span
+          ><span>Create board</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pin-modal" id="modal-share" role="dialog" aria-label="Share">
+      <div class="pin-modal-content">
+        <p class="modal-title">Share</p>
+        <ul class="share-targets">
+          <li>
+            <button class="share-target" type="button">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#e9e9e9" />
+                <path
+                  d="M21 27l6-6M19.5 22.5l-2.3 2.3a4 4 0 0 0 5.7 5.7l2.3-2.3M28.5 25.5l2.3-2.3a4 4 0 0 0-5.7-5.7l-2.3 2.3"
+                  fill="none"
+                  stroke="#111111"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                /></svg
+              ><span>Copy link</span>
+            </button>
+          </li>
+          <li>
+            <button class="share-target" type="button">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#25d366" />
+                <path
+                  d="M14 34l1.7-5A10.5 10.5 0 1 1 19.6 33z"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20.5 19.5c.4 3.4 4.6 7.6 8 8l1.3-1.8-2.3-1.2-1.2 1c-1.6-.6-3-2-3.6-3.6l1-1.2-1.2-2.3z"
+                  fill="#ffffff"
+                /></svg
+              ><span>WhatsApp</span>
+            </button>
+          </li>
+          <li>
+            <button class="share-target" type="button">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                  <linearGradient id="msg" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0099ff" />
+                    <stop offset="0.6" stop-color="#a033ff" />
+                    <stop offset="1" stop-color="#ff5c87" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="23.5"
+                  fill="#ffffff"
+                  stroke="#e9e9e9"
+                />
+                <path
+                  d="M24 12c-6.8 0-12 5-12 11.6 0 3.5 1.4 6.5 3.8 8.6V36l3.6-2c1.4.4 2.9.6 4.6.6 6.8 0 12-5 12-11.6S30.8 12 24 12z"
+                  fill="url(#msg)"
+                />
+                <path
+                  d="M16.5 26.5l5-5.3 3 2.4 5-2.4-5 5.3-3-2.4z"
+                  fill="#ffffff"
+                /></svg
+              ><span>Messenger</span>
+            </button>
+          </li>
+          <li>
+            <button class="share-target" type="button">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#1877f2" />
+                <path
+                  d="M26.2 38V26.4h3.9l.6-4.5h-4.5v-2.9c0-1.3.4-2.2 2.2-2.2h2.4v-4a32 32 0 0 0-3.5-.2c-3.4 0-5.8 2.1-5.8 6v3.3h-3.9v4.5h3.9V38z"
+                  fill="#ffffff"
+                /></svg
+              ><span>Facebook</span>
+            </button>
+          </li>
+          <li>
+            <button class="share-target" type="button">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#000000" />
+                <path d="M16 15h4.6l11.4 18h-4.6z" fill="#ffffff" />
+                <path
+                  d="M31.5 15L16.5 33"
+                  stroke="#ffffff"
+                  stroke-width="1.8"
+                /></svg
+              ><span>X</span>
+            </button>
+          </li>
+        </ul>
+        <hr class="modal-divider" />
+        <div class="modal-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4 4" /></svg
+          ><span class="modal-search-text">Search people</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="pin-modal"
+      id="modal-more"
+      role="dialog"
+      aria-label="More options"
+    >
+      <div class="pin-modal-content">
+        <p class="modal-note">This Pin was inspired by your recent activity</p>
+        <ul class="modal-list">
+          <li>
+            <button class="modal-row modal-row--icon" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"
+                /></svg
+              ><span>See more</span>
+            </button>
+          </li>
+          <li>
+            <button class="modal-row modal-row--icon" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6z" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M4 4l16 16" /></svg
+              ><span>See less</span>
+            </button>
+          </li>
+          <li>
+            <button class="modal-row modal-row--icon" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" /></svg
+              ><span>Download image</span>
+            </button>
+          </li>
+          <li>
+            <button class="modal-row modal-row--icon" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 21V4M6 4h11l-2.5 4.5L17 13H6" /></svg
+              ><span>Report Pin</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

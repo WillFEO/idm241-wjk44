@@ -1,0 +1,630 @@
+/*
+  AI Use Disclosure
+  The base (pin layout, button reset, Save states, "Saved!" pop, burst lines) comes from my Beta Build pin.css. Claude (Anthropic's AI assistant) added the Visit site button, pin titles, the open states for the board selector, Share, and "..." buttons, and the three modals with their spring-open animation.
+  Revision after my professor's review: I made every card image the same 3:4 size and gave the Visit site link the same press as the other buttons.
+  Final Build: I slowed the transitions to a 400ms baseline (from 150ms, 200ms, and 300ms) so every change is easy to see, as my professor asked. Claude helped tweak the timings at my request, so the card hover and button hovers got a quicker 300ms, while every change a click causes stays at 400ms.
+*/
+
+/* Colors and timings live on .pin and .pin-modal (not :root) so the pin
+   is self-contained and can be dropped into another page */
+.pin,
+.pin-modal {
+  --pin-red: #e60023;
+  --pin-red-hover: #ad081b;
+  --pin-saved: #333333;
+  --pin-saved-hover: #111111;
+  --pin-white: #ffffff;
+  --pin-white-hover: #e9e9e9; /* Visit site, Share, and "..." hover */
+  --pin-icon: #111111;
+  --pin-muted: #5f5f5f;
+  --pin-overlay-top: rgba(0, 0, 0, 0.4);
+  --pin-overlay-bottom: rgba(0, 0, 0, 0.05);
+  --pin-board-bg: rgba(0, 0, 0, 0.3);
+  --pin-board-bg-hover: rgba(0, 0, 0, 0.5);
+  --pin-board-bg-open: rgba(0, 0, 0, 0.75);
+
+  --pin-hover: 300ms; /* card hover and button hovers (Final Build: slowed from 150ms) */
+  --pin-fade: 400ms; /* every change a click causes: colors, resizes, closing (Final Build: slowed from 150ms) */
+  --pin-press: 100ms; /* buttons shrinking while pressed */
+  --pin-ease: ease-out;
+  /* Overshoots slightly past its target before settling, like a spring */
+  --pin-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --modal-grow: 400ms; /* modal springing open (Final Build: slowed from 300ms) */
+  --modal-content: 400ms; /* modal content fading and dropping in (Final Build: slowed from 200ms) */
+  --modal-content-delay: 100ms;
+}
+
+.pin {
+  width: 236px;
+  max-width: 100%;
+}
+
+/* Three pins side by side, centered, wrapping on small screens */
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  /* Room above and below the pins so they (and their menus) aren't crowded */
+  margin: 24px 0 72px;
+}
+
+/* ------------------- The card: image and overlay stacked ------------------- */
+.pin-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Every card is the same size (3:4, like the calendar pin). Taller or
+   shorter images are cropped to fit instead of stretching. */
+.pin-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* ------------------- The overlay: hidden by default ------------------- */
+.pin-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--pin-overlay-top),
+    var(--pin-overlay-bottom)
+  );
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--pin-hover) var(--pin-ease),
+    visibility var(--pin-hover) var(--pin-ease);
+}
+
+/* After a click closes a menu (js/pin.js adds .is-clicked for 400ms), the
+   overlay fades out at the slower click speed instead of the hover speed */
+.pin.is-clicked .pin-overlay {
+  transition-duration: var(--pin-fade);
+}
+
+/* Hover ON, or the board list or Share menu is open: show the overlay */
+.pin-card:hover .pin-overlay,
+.pin.is-active .pin-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Shared button reset for every button in the pins and modals */
+.pin button,
+.pin-modal button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Shared transitions for the pin's buttons (colors, resizing, and the press).
+   Hover color changes take 300ms. Every clickable control shrinks to 95%
+   over 100ms while held, then the 400ms spring bounces it back to 100% on
+   release. */
+.pin .pin-board,
+.pin .pin-save,
+.pin .pin-visit,
+.pin .pin-share,
+.pin .pin-more {
+  transition:
+    background-color var(--pin-hover) var(--pin-ease),
+    color var(--pin-hover) var(--pin-ease),
+    width var(--pin-fade) var(--pin-ease),
+    scale var(--pin-fade) var(--pin-spring);
+}
+
+/* Just clicked (js/pin.js adds .is-clicked for 400ms): color changes the
+   click causes (opening, closing, saving) take the slower 400ms */
+.pin .pin-board.is-clicked,
+.pin .pin-save.is-clicked,
+.pin .pin-share.is-clicked,
+.pin .pin-more.is-clicked {
+  transition:
+    background-color var(--pin-fade) var(--pin-ease),
+    color var(--pin-fade) var(--pin-ease),
+    width var(--pin-fade) var(--pin-ease),
+    scale var(--pin-fade) var(--pin-spring);
+}
+
+.pin .pin-board:active,
+.pin .pin-save:active,
+.pin .pin-visit:active,
+.pin .pin-share:active,
+.pin .pin-more:active {
+  scale: 0.95;
+  transition:
+    background-color var(--pin-hover) var(--pin-ease),
+    color var(--pin-hover) var(--pin-ease),
+    width var(--pin-fade) var(--pin-ease),
+    scale var(--pin-press) var(--pin-ease);
+}
+
+/* ------------------- Board selector ------------------- */
+.pin .pin-board {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--pin-board-bg);
+  color: var(--pin-white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.pin .pin-board:hover {
+  background-color: var(--pin-board-bg-hover);
+}
+
+/* Open (its modal is showing). Listed after :hover so it wins. */
+.pin .pin-board.is-open {
+  background-color: var(--pin-board-bg-open);
+}
+
+.pin-chevron {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--pin-white);
+  stroke-width: 2;
+  transition: rotate var(--pin-fade) var(--pin-ease);
+}
+
+/* The chevron flips to point up while the board list is open */
+.pin-board.is-open .pin-chevron {
+  rotate: 180deg;
+}
+
+/* ------------------- Save button ------------------- */
+.pin .pin-save {
+  position: absolute;
+  top: 12px;
+  right: 12px; /* anchored top right, so it widens to the left */
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--pin-red);
+  color: var(--pin-white);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.pin .pin-save:hover {
+  background-color: var(--pin-red-hover);
+}
+
+.pin .pin-save.is-saved {
+  background-color: var(--pin-saved);
+}
+
+.pin .pin-save.is-saved:hover {
+  background-color: var(--pin-saved-hover);
+}
+
+.pin-save-label,
+.pin-board-label {
+  display: inline-block;
+}
+
+/* Crossfade ghost (created by js/pin.js): a copy of the old text sitting
+   exactly on top of the label (16px = the button's padding), fading out
+   while the new text shows underneath */
+.pin-ghost {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  pointer-events: none;
+  animation: pin-ghost-out var(--pin-fade) ease-out forwards;
+}
+
+@keyframes pin-ghost-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* "Saved!" pop: springs up to 115%, then settles back to 100% */
+.pin-save-label.is-popping {
+  animation: pin-pop 800ms linear;
+}
+
+@keyframes pin-pop {
+  0% {
+    transform: scale(1);
+    animation-timing-function: var(--pin-spring);
+  }
+  20% {
+    transform: scale(1.15); /* peak at 160ms */
+    animation-timing-function: ease-in-out;
+  }
+  57.5% {
+    transform: scale(0.98);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ------------------- Burst lines (created by js/pin.js) ------------------- */
+.pin-burst-line {
+  position: absolute;
+  width: 10px;
+  height: 2.5px;
+  margin-top: -1.25px;
+  border-radius: 2px;
+  background-color: var(--pin-white);
+  pointer-events: none;
+  transform-origin: left center;
+  animation: pin-burst 950ms ease-out forwards;
+}
+
+@keyframes pin-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(2px) scaleX(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(8px) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(16px) scaleX(0.6);
+  }
+}
+
+/* ------------------- Visit site and Share (white buttons) ------------------- */
+.pin .pin-visit,
+.pin .pin-share {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 12px;
+  background-color: var(--pin-white);
+  color: var(--pin-icon);
+}
+
+/* Visit site is a link (it opens the pin's website), styled like the buttons */
+.pin .pin-visit {
+  left: 12px;
+  text-decoration: none;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pin .pin-share {
+  right: 12px;
+  width: 36px;
+}
+
+.pin .pin-visit:hover,
+.pin .pin-share:hover {
+  background-color: var(--pin-white-hover);
+}
+
+/* Share open: the button turns #111111 with a white icon */
+.pin .pin-share.is-open {
+  background-color: var(--pin-icon);
+  color: var(--pin-white);
+}
+
+.pin-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin-share .pin-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+
+/* ------------------- Title row and "..." under the card ------------------- */
+.pin-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 0 4px;
+}
+
+.pin-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pin .pin-more {
+  display: block;
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--pin-icon);
+}
+
+.pin .pin-more:hover {
+  background-color: var(--pin-white-hover);
+}
+
+.pin .pin-more.is-open {
+  background-color: var(--pin-icon);
+  color: var(--pin-white);
+}
+
+.pin-more svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ======================= Modals ======================= */
+/* Closed: invisible and scaled down to 85%. js/pin.js sets left/top and
+   transform-origin so it grows out of the control that opened it.
+   Closing: fades out and shrinks to 85% over 400ms (no spring). */
+.pin-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  max-width: calc(100vw - 16px);
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--pin-white);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  color: var(--pin-icon);
+  font-size: 1rem;
+  line-height: 1.3;
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.85;
+  transition:
+    opacity var(--pin-fade) ease-in,
+    scale var(--pin-fade) ease-in,
+    visibility var(--pin-fade) ease-in;
+}
+
+/* Open: fades in over 400ms while springing from 85% to 100% over 400ms */
+.pin-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  transition:
+    opacity var(--pin-fade) var(--pin-ease),
+    scale var(--modal-grow) var(--pin-spring),
+    visibility var(--pin-fade) var(--pin-ease);
+}
+
+/* The content fades in and drops 6px into place ("lands") over 400ms,
+   starting 100ms after the modal starts growing */
+.pin-modal-content {
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity var(--pin-fade) ease-in,
+    translate var(--pin-fade) ease-in;
+}
+
+.pin-modal.is-open .pin-modal-content {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--modal-content) var(--pin-ease) var(--modal-content-delay),
+    translate var(--modal-content) var(--pin-ease) var(--modal-content-delay);
+}
+
+#modal-board {
+  width: 360px;
+  padding-bottom: 0;
+}
+
+#modal-share {
+  width: 380px;
+}
+
+#modal-more {
+  width: 290px;
+  padding: 12px 8px 8px;
+}
+
+.modal-title {
+  margin-bottom: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal-label,
+.modal-note {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+}
+
+.modal-note {
+  padding: 0 8px;
+  font-size: 0.875rem;
+}
+
+/* Search fields: static look-alikes for this project (not clickable or
+   typable), so they keep the default arrow cursor */
+.modal-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 0 14px;
+  height: 48px;
+  border: 1px solid #cdcdcd;
+  border-radius: 16px;
+  cursor: default;
+}
+
+.modal-search svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--pin-icon);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.modal-search-text {
+  color: var(--pin-muted);
+}
+
+/* Board list scrolls inside the modal */
+.modal-scroll {
+  max-height: 280px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-y: auto;
+}
+
+.modal-list {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-list li {
+  margin: 0;
+}
+
+/* One row in a modal: thumbnail or icon + name. The rows are static in this
+   project (no hover or click), so they keep the default arrow cursor. */
+.pin-modal .modal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: default;
+}
+
+.modal-thumb {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.modal-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pin-white-hover);
+}
+
+.modal-tile svg,
+.modal-row--icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--pin-icon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin-modal .modal-row--icon {
+  padding: 10px 8px;
+  font-weight: 600;
+}
+
+/* "Create board" stays pinned under the scrolling list */
+.pin-modal .modal-footer {
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--pin-white-hover);
+  border-radius: 0 0 16px 16px;
+}
+
+/* Share targets in a row */
+.share-targets {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.share-targets li {
+  margin: 0;
+}
+
+.pin-modal .share-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 64px;
+  font-size: 0.75rem;
+  cursor: default;
+}
+
+.share-target svg {
+  width: 48px;
+  height: 48px;
+}
+
+.modal-divider {
+  margin: 0 0 16px;
+  border: 0;
+  border-top: 1px solid var(--pin-white-hover);
+}
+
+/* Phones: modals shrink to fit, share targets wrap */
+@media (max-width: 420px) {
+  .share-targets {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
