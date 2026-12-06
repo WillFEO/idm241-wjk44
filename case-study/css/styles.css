@@ -1,0 +1,1218 @@
+/*
+  AI Use Disclosure
+  Written by Claude (Anthropic's AI assistant) at my request, as the stylesheet for my case study.
+  It reuses the fonts, colors, and base rules from my Final Description stylesheet (final/css/styles.css), which Claude styled from my original prompt for the Alpha, and adds a layout for a long, scannable case study: full-width section bands, numbered section headers, a stat bar, cards, a motion scale, and a storyboard.
+*/
+
+/* ---------- Fonts: Inter variable font (weights 100-900) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Italic-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Colors (Pinterest red and white) ---------- */
+:root {
+  --red: #e60023;
+  --red-dark: #ad081b;
+  --red-tint: #fff5f6;
+  --red-tag: #fff0f2;
+  --still-line: #dddddd;
+  --frame-line: #d9d9d9; /* stat boxes and framed images */
+  --text: #111111;
+  --text-muted: #5f5f5f;
+  --line: #e9e9e9;
+  --white: #ffffff;
+  --code-bg: #f6f6f6;
+
+  --read: 780px; /* reading column */
+  --wide: 1180px; /* images, video, grids */
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* room for the sticky section nav */
+}
+
+/* Spacing comes from bottom margins, so top margins are reset */
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+pre,
+figure,
+table,
+blockquote,
+video,
+img {
+  margin-top: 0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h4 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+p,
+ul,
+ol {
+  margin-bottom: 18px;
+}
+
+ul,
+ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--red);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+video,
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Layout: full-width bands with centered columns ---------- */
+.wrap {
+  max-width: var(--read);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.wrap--wide {
+  max-width: var(--wide);
+}
+
+.block {
+  padding: 88px 0 56px;
+}
+
+/* Alternate sections sit on a soft red tint */
+.block--tint {
+  background: var(--red-tint);
+}
+
+/* Numbered, red-underlined section headers */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--red);
+}
+
+.section-num {
+  color: var(--red);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.block h3 {
+  margin-top: 8px;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 64px 0 48px;
+  background: linear-gradient(var(--red-tint), var(--white));
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--red);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.hero .cta {
+  margin-bottom: 0;
+}
+
+.hero-figure {
+  max-width: 1000px;
+  margin: 56px auto 48px;
+  padding: 0 20px;
+}
+
+.hero-figure img {
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.hero .wrap:last-child {
+  max-width: 1040px;
+}
+
+/* Project facts: four tiles, then two, then one */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  text-align: left;
+}
+
+.facts div {
+  padding: 14px 16px;
+  border-top: 3px solid var(--red);
+  border-radius: 0 0 8px 8px;
+  background: var(--red-tint);
+}
+
+.facts dt {
+  margin-bottom: 4px;
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* ---------- Sticky section nav ---------- */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 40px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 3px solid var(--red);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.toc a {
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color 300ms ease-out,
+    border-color 300ms ease-out;
+}
+
+.toc a:hover {
+  border-bottom-color: var(--red);
+  color: var(--red);
+}
+
+/* ---------- Buttons (links styled like Pinterest's red buttons) ---------- */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color 300ms ease-out;
+}
+
+.button:hover {
+  background: var(--red-dark);
+}
+
+/* ---------- Overview ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 40px 0 64px;
+}
+
+.summary div {
+  padding: 20px 22px;
+  border-top: 3px solid var(--red);
+  border-radius: 0 0 12px 12px;
+  background: var(--red-tint);
+}
+
+.summary h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--red);
+}
+
+.summary p {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+/* Stat bar: big red numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--frame-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.stats li {
+  margin: 0;
+  padding: 28px 24px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.stats li + li {
+  border-left: 1.5px solid var(--frame-line);
+}
+
+.stat-num {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--red);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Context ---------- */
+/* Three stages as a row of cards */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.phases li {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.phase-name {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jobs {
+  margin-bottom: 40px;
+}
+
+.problems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.problem {
+  padding: 18px 20px;
+  border-left: 4px solid var(--red);
+  border-radius: 0 12px 12px 0;
+  background: var(--white);
+}
+
+.problem p {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+.problem .problem-title {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* Goals: numbered with red circles */
+.goals {
+  padding: 0;
+  list-style: none;
+  counter-reset: goal;
+}
+
+.goals li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 44px;
+  counter-increment: goal;
+}
+
+.goals li::before {
+  content: counter(goal);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+/* ---------- Process ---------- */
+/* Process steps as a progression: numbered dots joined by a line */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 8px 0 40px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  margin: 0;
+  padding-top: 44px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  counter-increment: step;
+}
+
+/* The numbered dot */
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 32px;
+  text-align: center;
+}
+
+/* The line to the next step */
+.steps li + li::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+}
+
+/* Note: why some methods were skipped */
+.note {
+  padding: 20px 22px;
+  border: 1px solid var(--frame-line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.note-title {
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.note ul {
+  margin-bottom: 0;
+  font-size: 0.97rem;
+}
+
+.stage {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.stage-label {
+  margin-bottom: 6px;
+  color: var(--red);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stage h3 {
+  margin-top: 0;
+  font-size: 1.65rem;
+}
+
+.stage h4 {
+  margin-top: 32px;
+}
+
+/* One-line takeaways */
+.impact {
+  padding: 16px 20px;
+  border-left: 4px solid var(--red);
+  border-radius: 0 8px 8px 0;
+  background: var(--red-tint);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.findings,
+.checks {
+  padding: 0;
+  list-style: none;
+}
+
+.findings li,
+.checks li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.findings li::before {
+  content: "\2715"; /* x mark: problems found */
+  position: absolute;
+  left: 4px;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.checks li::before {
+  content: "\2713"; /* check mark: build principles */
+  position: absolute;
+  left: 4px;
+  color: var(--red);
+  font-weight: 800;
+}
+
+/* Color swatches */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin-bottom: 20px;
+}
+
+.swatch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.95rem;
+}
+
+.chip {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.chip--light {
+  border: 1px solid #cccccc;
+}
+
+.tag {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tag--new {
+  background: var(--red-tag);
+  color: var(--red);
+}
+
+.tag--analog {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+
+/* What each color tag means */
+.legend {
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.legend li {
+  margin-bottom: 6px;
+}
+
+.legend .tag {
+  margin-right: 6px;
+}
+
+/* Motion scale: bar length = duration (1s = full width) */
+.bars {
+  margin-bottom: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 190px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.bar {
+  width: calc(var(--ms) / 1000 * 100%);
+  height: 12px;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.bars b {
+  text-align: right;
+}
+
+/* Spec: the four parts */
+.spec {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.spec div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 0 0 8px 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.spec b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--red);
+  font-size: 1rem;
+}
+
+/* Example rule, styled like the spec pages */
+.rule {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.rule-title {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--red-tag);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.rule ul {
+  margin-bottom: 0;
+}
+
+/* Interaction map: two steps, then a red "spine" with a line to each branch */
+.map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.map-node,
+.map-branches li {
+  padding: 10px 16px;
+  border: 1.5px solid var(--red);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 0.95rem;
+}
+
+.map-node {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* The step every branch starts from */
+.map-node--key {
+  background: var(--red-tag);
+}
+
+/* Line joining the steps */
+.map-link {
+  flex-shrink: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--red);
+}
+
+.map-branches {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+/* The spine: from the middle of the first branch to the middle of the last */
+.map-branches::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--red);
+}
+
+/* Covers the spine below the middle of the last branch, so it ends there */
+.map-branches li:last-child::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 1px);
+  bottom: -1px;
+  left: -30px;
+  width: 6px;
+  background: var(--white);
+}
+
+.map-branches li {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.map-branches li:last-child {
+  margin-bottom: 0;
+}
+
+/* Short line from the spine to each branch */
+.map-branches li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -29.5px;
+  width: 28px;
+  height: 2px;
+  background: var(--red);
+}
+
+/* Two columns side by side (AI split, lessons and next steps) */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.split > div {
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: var(--red-tint);
+}
+
+.split h3,
+.split h4 {
+  margin-top: 0;
+}
+
+.split ul {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+pre {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 2px solid var(--red);
+  color: var(--red);
+}
+
+td:first-child {
+  font-weight: 700;
+}
+
+.results {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.results td:first-child,
+.changes td:first-child {
+  width: 40%;
+}
+
+/* The chosen candidate */
+.compare .chosen td {
+  background: var(--red-tag);
+}
+
+.compare .chosen td:first-child {
+  color: var(--red);
+}
+
+/* ---------- Figures and video ---------- */
+figure {
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 28px;
+}
+
+figcaption {
+  color: #333333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Framed figures: image and caption share one card, so the caption reads as part of it */
+.framed {
+  padding: 12px 12px 0;
+  border: 1.5px solid var(--frame-line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.framed figcaption {
+  margin: 12px -12px 0;
+  padding: 10px 14px;
+  border-top: 1.5px solid var(--frame-line);
+  border-radius: 0 0 14px 14px;
+  background: var(--red-tint);
+}
+
+.wide img,
+.wide video {
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.wide.framed {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.media-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px 32px;
+  margin-bottom: 28px;
+}
+
+.media-row figure {
+  margin-bottom: 0;
+}
+
+.media-row img,
+.media-row video {
+  width: auto;
+  height: 320px;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.video-alpha {
+  aspect-ratio: 260 / 436;
+}
+
+.video-beta {
+  aspect-ratio: 582 / 386;
+}
+
+.video-final {
+  width: min(100%, 900px);
+  aspect-ratio: 1118 / 1016;
+  background: var(--white);
+}
+
+/* ---------- Solution ---------- */
+.sub-head {
+  margin: 24px 0 20px;
+  font-size: 1.6rem;
+}
+
+/* Storyboard: seven frames of one Save */
+.storyboard {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 0;
+  list-style: none;
+  counter-reset: frame;
+}
+
+.storyboard li {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  counter-increment: frame;
+}
+
+.storyboard img {
+  width: 100%;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.storyboard b {
+  display: block;
+}
+
+.storyboard b::before {
+  content: counter(frame) ". ";
+  color: var(--red);
+}
+
+.storyboard span {
+  color: var(--text-muted);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.feature {
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.feature img {
+  width: 100%;
+  height: 320px;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+
+.feature figcaption {
+  color: var(--text);
+  font-size: 0.98rem;
+  text-align: left;
+}
+
+.feature p {
+  margin-bottom: 0;
+}
+
+.feature--text {
+  align-self: start;
+  padding: 24px;
+  border: 2px solid var(--red);
+}
+
+/* ---------- Results ---------- */
+.pull {
+  margin: 40px 0;
+  padding: 8px 0 8px 28px;
+  border-left: 6px solid var(--red);
+}
+
+.pull p {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 56px 0 48px;
+  background: var(--red-tint);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* ---------- Medium screens ---------- */
+@media (max-width: 960px) {
+  .facts,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stats li:nth-child(n + 3) {
+    border-top: 1.5px solid var(--frame-line);
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .storyboard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .block {
+    padding: 64px 0 40px;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+  }
+
+  .hero-figure img {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .summary,
+  .phases,
+  .problems,
+  .swatches,
+  .split,
+  .features,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .storyboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Steps become a vertical list with the line running down */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .steps li {
+    padding: 5px 0 0 46px;
+    min-height: 32px;
+    text-align: left;
+  }
+
+  .steps li::before {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .steps li + li::after {
+    top: -14px;
+    right: auto;
+    left: 15px;
+    width: 2px;
+    height: 14px;
+  }
+
+  .bars li {
+    grid-template-columns: 110px 1fr 52px;
+  }
+
+  .media-row img,
+  .media-row video {
+    height: 240px;
+  }
+
+  .feature img {
+    height: auto;
+  }
+
+  .pull p {
+    font-size: 1.15rem;
+  }
+
+  /* Interaction map stacks, so its lines run down */
+  .map {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .map-node {
+    text-align: left;
+  }
+
+  .toc {
+    gap: 4px 14px;
+    padding: 12px 10px;
+  }
+
+  .toc a {
+    font-size: 0.88rem;
+  }
+
+  /* The line runs down the left, then branches off to each path */
+  .map-link {
+    width: 2px;
+    height: 20px;
+    margin: 0 0 0 24px;
+  }
+
+  .map-branches {
+    margin-top: 20px;
+    padding-left: 52px;
+  }
+
+  .map-branches::before {
+    top: -20px;
+    left: 24px;
+  }
+}

@@ -1,23 +1,61 @@
 <!doctype html>
+<!--
+  AI Use Disclosure
+  I wrote this home page's original content. Claude (Anthropic's AI assistant) restyled it at my request when I built my case study: it added the stylesheet (css/home.css), grouped the links into cards with a one-line description of each stage, and added the Case Study link.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IDM241 Home</title>
+    <link rel="stylesheet" href="css/home.css" />
   </head>
   <body>
-    <h1>William Kalb IDM241 Home Page</h1>
-    <p>
-      This is the home page for my IDM241 Microinteractions course. The
-      following links lead to different weekly assignments.
-    </p>
-    <ul>
-      <li>Alpha Description: <a href="alpha/">Here</a></li>
-      <li>Alpha Build: <a href="alpha/build/">Here</a></li>
-      <li>Beta Description: <a href="beta/">Here</a></li>
-      <li>Beta Build: <a href="beta/build/">Here</a></li>
-      <li>Final Description: <a href="final/">Here</a></li>
-      <li>Final Build: <a href="final/build/">Here</a></li>
-    </ul>
+    <main>
+      <header>
+        <p class="eyebrow">IDM241 Microinteractions</p>
+        <h1>William Kalb IDM241 Home Page</h1>
+        <p>
+          This is the home page for my IDM241 Microinteractions course. Over the
+          term, I redesigned the Pinterest pin card in three stages. The
+          following links lead to each assignment.
+        </p>
+      </header>
+
+      <a class="feature-card" href="case-study/">
+        <span class="label">Case Study</span>
+        <span class="title">Redesigning the Pinterest Pin Card</span>
+        <span class="desc"
+          >The whole project, from choosing the object to the final build.</span
+        >
+      </a>
+
+      <div class="stages">
+        <section class="stage">
+          <h2>Alpha</h2>
+          <p>Hovering on and off a pin</p>
+          <ul>
+            <li><a href="alpha/">Description</a></li>
+            <li><a href="alpha/build/">Build</a></li>
+          </ul>
+        </section>
+        <section class="stage">
+          <h2>Beta</h2>
+          <p>Clicking Save to save and unsave a pin</p>
+          <ul>
+            <li><a href="beta/">Description</a></li>
+            <li><a href="beta/build/">Build</a></li>
+          </ul>
+        </section>
+        <section class="stage">
+          <h2>Final</h2>
+          <p>Menus for the board selector, Share, and "..."</p>
+          <ul>
+            <li><a href="final/">Description</a></li>
+            <li><a href="final/build/">Build</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
   </body>
 </html>
