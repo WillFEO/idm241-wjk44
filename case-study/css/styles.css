@@ -2,6 +2,7 @@
   AI Use Disclosure
   Written by Claude (Anthropic's AI assistant) at my request, as the stylesheet for my case study.
   It reuses the fonts, colors, and base rules from my Final Description stylesheet (final/css/styles.css), which Claude styled from my original prompt for the Alpha, and adds a layout for a long, scannable case study: full-width section bands, numbered section headers, a stat bar, cards, a motion scale, and a storyboard.
+  Later revision (from a review of the page): Claude added the before/after stats, the user-jobs list, the evidence screenshot, the "once" / "each stage" step notes, the two-row storyboard, and matched the text size of the "Built to be reused" card. The hero image now sits directly under the title. The Figma frames are now separate tiles (re-captured with the Share icon fixed) that wrap into rows on smaller screens.
 */
 
 /* ---------- Fonts: Inter variable font (weights 100-900) ---------- */
@@ -210,9 +211,14 @@ img {
   margin-bottom: 0;
 }
 
+/* Subtitle and button under the hero image, with room before the facts */
+.hero-intro {
+  margin-bottom: 48px;
+}
+
 .hero-figure {
   max-width: 1000px;
-  margin: 56px auto 48px;
+  margin: 36px auto 40px; /* hero image sits right under the title */
   padding: 0 20px;
 }
 
@@ -939,6 +945,54 @@ figcaption {
   margin-right: auto;
 }
 
+/* Figma state frames: one tile per frame so they wrap into rows and stay large on small screens */
+.framed.figma {
+  width: 100%;
+}
+
+.figma-frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figma-frames li {
+  flex: 0 0 calc((100% - 4 * 16px) / 5);
+  margin: 0;
+  text-align: center;
+}
+
+.figma-frames img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border: 1px solid var(--frame-line);
+  border-radius: 8px;
+}
+
+.figma-frames span {
+  color: #333333;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .figma-frames li {
+    flex-basis: calc((100% - 2 * 16px) / 3);
+  }
+}
+
+@media (max-width: 640px) {
+  .figma-frames li {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
 .media-row {
   display: flex;
   flex-wrap: wrap;
@@ -983,8 +1037,8 @@ figcaption {
 /* Storyboard: seven frames of one Save */
 .storyboard {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(8, minmax(0, 1fr)); /* 4 frames per row, each 2 columns wide */
+  gap: 24px 20px;
   margin-bottom: 40px;
   padding: 0;
   list-style: none;
@@ -992,10 +1046,16 @@ figcaption {
 }
 
 .storyboard li {
+  grid-column: span 2;
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.35;
   counter-increment: frame;
+}
+
+/* Second row has three frames: start it one column in so it sits centered */
+.storyboard li:nth-child(5) {
+  grid-column: 2 / span 2;
 }
 
 .storyboard img {
@@ -1052,6 +1112,7 @@ figcaption {
   align-self: start;
   padding: 24px;
   border: 2px solid var(--red);
+  font-size: 0.98rem; /* same text size as the captions in the other feature cards */
 }
 
 /* ---------- Results ---------- */
@@ -1100,6 +1161,10 @@ footer {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .storyboard li:nth-child(5) {
+    grid-column: span 2;
+  }
+
   .spec {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1136,6 +1201,11 @@ footer {
 
   .storyboard {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .storyboard li,
+  .storyboard li:nth-child(5) {
+    grid-column: span 1;
   }
 
   /* Steps become a vertical list with the line running down */
@@ -1214,5 +1284,104 @@ footer {
   .map-branches::before {
     top: -20px;
     left: 24px;
+  }
+}
+
+/* ---------- Review additions ---------- */
+/* Process steps: whether each step happened once or every stage */
+.step-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Steps done once get a hollow dot */
+.steps li.step--once::before {
+  border: 2px solid var(--red);
+  background: var(--white);
+  color: var(--red);
+  line-height: 28px;
+}
+
+/* Evidence screenshot under the problem cards */
+.evidence {
+  max-width: 100%;
+  margin: 0 auto 40px;
+}
+
+.evidence img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Before -> after stats in the Results */
+.stats--compare {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 40px;
+}
+
+.stat-arrow {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* The text version (where a save is confirmed) is too long for the big number size */
+.stat-num--text {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* The three user jobs, each with a status tag */
+.needs {
+  margin-bottom: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.needs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.need-status {
+  flex-shrink: 0;
+  width: 96px;
+  margin-top: 2px;
+  padding: 2px 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.need-status--part {
+  border: 1.5px solid var(--red);
+  background: var(--white);
+  color: var(--red);
+}
+
+@media (max-width: 960px) {
+  .stats--compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats--compare li + li {
+    border-left: 0;
+    border-top: 1.5px solid var(--frame-line);
+  }
+}
+
+@media (max-width: 640px) {
+  .needs li {
+    flex-direction: column;
+    gap: 4px;
   }
 }

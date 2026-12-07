@@ -19,6 +19,14 @@
       <div class="wrap">
         <p class="eyebrow">Interaction Design Case Study</p>
         <h1>Redesigning the Pinterest Pin Card</h1>
+      </div>
+      <figure class="hero-figure">
+        <img
+          src="images/hero.webp"
+          alt="The final coded pin card: three pins in a row, with the middle calendar pin's board selector open and its Save menu showing a search field, Board 1, Board 2, Profile, Your brand, and Create board."
+        />
+      </figure>
+      <div class="wrap hero-intro">
         <p class="subtitle">
           A pin card that shows what it's doing: smooth hovers, a Save
           confirmation right on the button, and menus that grow out of the
@@ -34,12 +42,6 @@
           >
         </p>
       </div>
-      <figure class="hero-figure">
-        <img
-          src="images/hero.webp"
-          alt="The final coded pin card: three pins in a row, with the middle calendar pin's board selector open and its Save menu showing a search field, Board 1, Board 2, Profile, Your brand, and Create board."
-        />
-      </figure>
       <div class="wrap">
         <dl class="facts">
           <div>
@@ -113,9 +115,8 @@
             <div>
               <h3>The result</h3>
               <p>
-                A working, responsive prototype in plain HTML, CSS, and
-                JavaScript, with one consistent motion system across the whole
-                card.
+                A working prototype in plain HTML, CSS, and JavaScript, with one
+                consistent motion system across the whole card.
               </p>
             </div>
           </div>
@@ -218,6 +219,17 @@
             </div>
           </div>
 
+          <figure class="framed evidence">
+            <img
+              src="images/save-toast.webp"
+              alt='A full-screen Pinterest feed. A pin near the top has just been saved, and its button reads "Saved". The only confirmation, "Saved to Board 2" with an Undo button, appears at the very bottom of the screen, about a full screen height away.'
+            />
+            <figcaption>
+              On the live site, the Save button sits at the top of the pin, but
+              the confirmation appears at the bottom of the screen.
+            </figcaption>
+          </figure>
+
           <h3>Goals</h3>
           <ol class="goals">
             <li>
@@ -247,19 +259,24 @@
             <h2>Process and Insight</h2>
           </div>
           <p class="lead">
-            Every stage followed the same loop: audit, write the spec,
+            The object and its visual style were settled once, up front. After
+            that, every stage repeated the same loop: audit, write the spec,
             prototype, build, then review and refine. Writing the rules before
             the code meant every timing and color was decided up front, and the
             build could be checked line by line against the spec.
           </p>
           <ol class="steps">
-            <li>Choose</li>
-            <li>Audit</li>
-            <li>Style research</li>
-            <li>Spec</li>
-            <li>Prototype</li>
-            <li>Build</li>
-            <li>Refine</li>
+            <li class="step--once">
+              Choose<span class="step-note">Once</span>
+            </li>
+            <li class="step--once">
+              Style research<span class="step-note">Once</span>
+            </li>
+            <li>Audit<span class="step-note">Each stage</span></li>
+            <li>Spec<span class="step-note">Each stage</span></li>
+            <li>Prototype<span class="step-note">Each stage</span></li>
+            <li>Build<span class="step-note">Each stage</span></li>
+            <li>Refine<span class="step-note">Each stage</span></li>
           </ol>
           <div class="note">
             <p class="note-title">
@@ -333,61 +350,10 @@
           </div>
         </article>
 
-        <!-- Audit -->
-        <article class="stage">
-          <div class="wrap">
-            <p class="stage-label">Step 2 &middot; Audit</p>
-            <h3>Documenting the card as it is</h3>
-            <p>
-              Before redesigning anything, the existing hover was captured in
-              screenshots and a screen recording, with the cursor visible.
-            </p>
-          </div>
-          <div class="wrap wrap--wide">
-            <div class="media-row">
-              <figure class="framed">
-                <img
-                  src="images/alpha-no-hover.webp"
-                  alt="The original Pinterest pin card at rest, with no overlay or buttons."
-                />
-                <figcaption>At rest</figcaption>
-              </figure>
-              <figure class="framed">
-                <img
-                  src="images/alpha-hover.webp"
-                  alt="The original Pinterest pin card on hover, with a dark gradient and the board selector, Save, and Share buttons."
-                />
-                <figcaption>On hover</figcaption>
-              </figure>
-              <figure class="framed">
-                <video controls muted loop playsinline class="video-alpha">
-                  <source
-                    src="../alpha/videos/pin-hover.mp4"
-                    type="video/mp4"
-                  />
-                  Your browser does not support the video tag.
-                </video>
-                <figcaption>Recording of the original hover</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="wrap">
-            <ul class="findings">
-              <li>
-                The gradient and three buttons snap on and off with no fade.
-              </li>
-              <li>Buttons have no visible hover or pressed states.</li>
-              <li>
-                The board selector has no background, so it reads as a caption.
-              </li>
-            </ul>
-          </div>
-        </article>
-
         <!-- Style research -->
         <article class="stage">
           <div class="wrap">
-            <p class="stage-label">Step 3 &middot; Style research</p>
+            <p class="stage-label">Step 2 &middot; Style research</p>
             <h3>Matching Pinterest's look</h3>
             <p>
               The redesign had to feel native, so colors and type were pulled
@@ -474,6 +440,8 @@
               <b>Type:</b> Pinterest uses its own typeface, Pin Sans, which
               isn't publicly available. Inter, a free sans-serif with a similar
               feel, stands in. PT Sans was tested and dropped.
+            </p>
+            <p>
               <b>Shape:</b> 16px rounded cards and fully rounded buttons, as on
               Pinterest.
             </p>
@@ -508,6 +476,64 @@
               would sit closer to 150 to 200ms. Because every timing is a
               variable, that's a one-line change per value.
             </p>
+          </div>
+        </article>
+
+        <!-- Audit -->
+        <article class="stage">
+          <div class="wrap">
+            <p class="stage-label">Step 3 &middot; Audit</p>
+            <h3>Documenting the card as it is</h3>
+            <p>
+              Before redesigning anything, the existing hover was captured in
+              screenshots and a screen recording, with the cursor visible.
+            </p>
+          </div>
+          <div class="wrap wrap--wide">
+            <div class="media-row">
+              <figure class="framed">
+                <img
+                  src="images/alpha-no-hover.webp"
+                  alt="The original Pinterest pin card at rest, with no overlay or buttons."
+                />
+                <figcaption>At rest</figcaption>
+              </figure>
+              <figure class="framed">
+                <img
+                  src="images/alpha-hover.webp"
+                  alt="The original Pinterest pin card on hover, with a dark gradient and the board selector, Save, and Share buttons."
+                />
+                <figcaption>On hover</figcaption>
+              </figure>
+              <figure class="framed">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  class="video-alpha"
+                >
+                  <source
+                    src="../alpha/videos/pin-hover.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support the video tag.
+                </video>
+                <figcaption>Recording of the original hover</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="wrap">
+            <ul class="findings">
+              <li>
+                The gradient and three buttons snap on and off with no fade.
+              </li>
+              <li>Buttons have no visible hover or pressed states.</li>
+              <li>
+                The board selector has no background, so it reads as a caption.
+              </li>
+            </ul>
           </div>
         </article>
 
@@ -603,18 +629,86 @@
             </p>
           </div>
           <div class="wrap wrap--wide">
-            <figure class="wide framed">
-              <img
-                src="images/beta-figma-frames.webp"
-                alt="Nine Figma frames of the pin card: rest, hover, board selector hover, Save hover, pressed, the Saved! pop with burst lines, the settle, saved, and back to rest."
-              />
+            <figure class="framed figma">
+              <ol class="figma-frames">
+                <li>
+                  <img
+                    src="images/figma-01-rest.webp"
+                    alt='The pin card at rest, with no overlay.'
+                  />
+                  <span>1. Rest</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-02-pin-hover.webp"
+                    alt='The card on hover: dark gradient, board selector, red Save button, and Share button.'
+                  />
+                  <span>2. Card hover</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-03-board-hover.webp"
+                    alt='The board selector darkened on hover.'
+                  />
+                  <span>3. Board selector hover</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-04-save-hover.webp"
+                    alt='The Save button darkened to a deeper red on hover.'
+                  />
+                  <span>4. Save hover</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-05-save-pressed.webp"
+                    alt='The Save button pressed, slightly smaller.'
+                  />
+                  <span>5. Save pressed</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-06-saved-pop.webp"
+                    alt='The button popping to "Saved!" in near-black, with short white lines bursting out of it.'
+                  />
+                  <span>6. "Saved!" pop</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-07-saved-settle.webp"
+                    alt='The button settling, still reading "Saved!".'
+                  />
+                  <span>7. Settle</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-08-saved.webp"
+                    alt='The button settled to "Saved" in near-black.'
+                  />
+                  <span>8. Saved</span>
+                </li>
+                <li>
+                  <img
+                    src="images/figma-09-saved-off.webp"
+                    alt='The saved card after the cursor leaves, back at rest.'
+                  />
+                  <span>9. Hover off</span>
+                </li>
+              </ol>
               <figcaption>
                 The Figma state frames, from rest to saved and back off
               </figcaption>
             </figure>
             <div class="media-row">
               <figure class="framed">
-                <video controls muted loop playsinline class="video-beta">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  class="video-beta"
+                >
                   <source
                     src="../beta/videos/beta-figma-recording.mp4"
                     type="video/mp4"
@@ -715,8 +809,10 @@
                       Each pin got its own image, and all cards share one size
                     </td>
                     <td>
-                      Identical or uneven cards read as one object, or as a
-                      broken grid.
+                      With only three pins on the page, matching images made
+                      them hard to tell apart, and uneven heights pulled focus
+                      from the interactions. In a full feed, Pinterest's
+                      mixed-height layout works well.
                     </td>
                   </tr>
                   <tr>
@@ -724,16 +820,6 @@
                     <td>
                       A pointer is a promise. If nothing happens on click, it
                       misleads.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      Clearer names: "Pin Card", Board Selector (the "Profile"
-                      button)
-                    </td>
-                    <td>
-                      The button's label ("Profile") hides what it does, so the
-                      spec names its job.
                     </td>
                   </tr>
                 </tbody>
@@ -815,7 +901,7 @@
 
         <div class="wrap wrap--wide">
           <figure class="wide framed">
-            <video controls muted loop playsinline class="video-final">
+            <video autoplay muted loop playsinline controls class="video-final">
               <source
                 src="../final/videos/final-recording.mp4"
                 type="video/mp4"
@@ -976,12 +1062,34 @@
             <h2>The Results</h2>
           </div>
           <p class="lead">
-            The redesign met every goal it set out with and was well received at
-            each review. Since no user testing was run, the results below are
-            measured against the written spec and the goals.
+            The redesign met every goal it set out with. Since no user testing
+            was run, the results below are measured against the original card,
+            the written spec, and the goals.
           </p>
         </div>
         <div class="wrap wrap--wide">
+          <ul class="stats stats--compare">
+            <li>
+              <span class="stat-num"
+                >25 <span class="stat-arrow">&rarr;</span> 0</span
+              >
+              instant state changes on the card, from the live site to the
+              redesign
+            </li>
+            <li>
+              <span class="stat-num stat-num--text"
+                >Bottom of screen <span class="stat-arrow">&rarr;</span> On the
+                button</span
+              >
+              where a save is confirmed
+            </li>
+            <li>
+              <span class="stat-num"
+                >0 <span class="stat-arrow">&rarr;</span> 3</span
+              >
+              menus with an animated open and close
+            </li>
+          </ul>
           <div class="table-wrap">
             <table class="results">
               <thead>
@@ -1029,12 +1137,39 @@
         </div>
 
         <div class="wrap">
+          <h3>Against the three user jobs</h3>
+          <ul class="needs">
+            <li>
+              <span class="need-status">Met</span>
+              <span
+                ><b>Collect while browsing.</b> Every save is confirmed on the
+                button that was clicked, so the user never has to look away from
+                the feed.</span
+              >
+            </li>
+            <li>
+              <span class="need-status need-status--part">Partly met</span>
+              <span
+                ><b>Sort into the right place.</b> The board selector now reads
+                as a button, and its board list opens and scrolls. Choosing a
+                different board inside that list was left out of scope.</span
+              >
+            </li>
+            <li>
+              <span class="need-status need-status--part">Partly met</span>
+              <span
+                ><b>Pass it on.</b> "Visit site" opens the pin's source in a new
+                tab, and the Share menu opens with its options. The options
+                inside the menu are display only.</span
+              >
+            </li>
+          </ul>
+
           <blockquote class="pull">
             <p>
-              What I'm proudest of is how fluid the whole card feels. The
-              "Saved!" pop and the way menu content drops in were my own ideas,
-              and seeing them work together is what makes the card feel
-              finished.
+              The "Saved!" pop and the way menu content drops in are what make
+              the card feel finished: every action answers right where it
+              happened, and the whole card moves as one fluid system.
             </p>
           </blockquote>
 
@@ -1052,8 +1187,9 @@
                   fast.
                 </li>
                 <li>
-                  <b>Cut scope to protect quality.</b> Leaving board picking out
-                  of the menus left time to perfect how they open and close.
+                  <b>Cut scope to protect quality.</b> Leaving the actions
+                  inside the menus (choosing a board, sharing, menu options) out
+                  of scope left time to perfect how the menus open and close.
                 </li>
                 <li>
                   <b>Pick the tool by the problem.</b> Figma for one button,
@@ -1069,8 +1205,8 @@
                   people notice a save, before and after.
                 </li>
                 <li>
-                  <b>Finish the menus:</b> picking, searching, and creating
-                  boards.
+                  <b>Finish the menus:</b> choosing, searching, and creating
+                  boards inside the board list, and working share options.
                 </li>
                 <li>
                   <b>Retune for production:</b> bring hovers and clicks down to
